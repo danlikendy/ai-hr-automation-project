@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рисунок 3 — Этапы автоматизации: от анализа резюме до персонализированного онбординга</title>
+  <style>
+    :root {
+      --hr-navy: #1e3a5f;
+      --hr-border: #e2e8f0;
+      --hr-bg: #f8fafc;
+      --hr-card: #ffffff;
+      --hr-text: #334155;
+      --hr-text-light: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    .connector { display: none !important; }
+    html, body {
+      overflow-x: hidden;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--hr-bg);
+      color: var(--hr-text);
+      padding: 2rem;
+      line-height: 1.5;
+    }
+    .figure {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--hr-card);
+      border: 1px solid var(--hr-border);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(30, 58, 95, 0.06);
+      overflow: hidden;
+    }
+    .figure-title { font-size: 0.85rem; color: var(--hr-text-light); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .figure-caption { font-size: 0.95rem; font-weight: 600; color: var(--hr-navy); margin-bottom: 1.25rem; }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 1rem;
+      align-items: start;
+      min-width: 0;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--hr-navy);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-body {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--hr-border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      background: #fafafa;
+    }
+    .step-body h4 {
+      font-size: 0.9rem;
+      color: var(--hr-navy);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+    .step-body p {
+      font-size: 0.8rem;
+      color: var(--hr-text);
+      margin: 0;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="figure">
+    <p class="figure-title">Рисунок 3</p>
+    <p class="figure-caption">Этапы автоматизации: от анализа резюме до персонализированного онбординга</p>
+
+    <div class="timeline">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Интеллектуальный анализ резюме</h4>
+          <p>Парсинг и извлечение структурированных данных (образование, опыт, навыки). Сопоставление со справочниками компетенций и верификация полей.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Оценка кандидатов и автоматический подбор</h4>
+          <p>Сопоставление профиля с требованиями вакансии, ранжирование, формирование короткого списка. Обоснование оценки для рекрутера.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Персонализация программ онбординга</h4>
+          <p>Формирование индивидуального плана адаптации на основе роли, подразделения и данных кандидата. Обязательные и рекомендуемые шаги, материалы, контакты.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

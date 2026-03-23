@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рисунок 5 — Структура рынка HRTech-решений для найма и адаптации персонала</title>
+  <style>
+    :root {
+      --hr-navy: #1e3a5f;
+      --hr-slate-light: #64748b;
+      --hr-bg: #f8fafc;
+      --hr-card: #ffffff;
+      --hr-border: #e2e8f0;
+      --hr-accent: #0f766e;
+      --hr-text: #334155;
+      --hr-text-light: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      overflow-x: hidden;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--hr-bg);
+      color: var(--hr-text);
+      padding: 2rem;
+      line-height: 1.5;
+    }
+    .figure {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--hr-card);
+      border: 1px solid var(--hr-border);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(30, 58, 95, 0.06);
+      overflow: hidden;
+    }
+    .figure-title { font-size: 0.85rem; color: var(--hr-text-light); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .figure-caption { font-size: 0.95rem; font-weight: 600; color: var(--hr-navy); margin-bottom: 1.25rem; }
+    .center-block {
+      text-align: center;
+      padding: 0.75rem;
+      background: var(--hr-navy);
+      color: #fff;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+    .segment {
+      border: 1px solid var(--hr-border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      background: #fafafa;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .segment h4 {
+      font-size: 0.8rem;
+      color: var(--hr-navy);
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+    .segment ul {
+      list-style: none;
+      font-size: 0.75rem;
+      color: var(--hr-text);
+    }
+    .segment li {
+      padding: 0.15rem 0;
+      padding-left: 0.75rem;
+      position: relative;
+    }
+    .segment li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      width: 4px;
+      height: 4px;
+      background: var(--hr-accent);
+      border-radius: 50%;
+    }
+    .segment.naim { border-left: 3px solid var(--hr-accent); }
+    .segment.adapt { border-left: 3px solid var(--hr-slate-light); }
+  </style>
+</head>
+<body>
+  <div class="figure">
+    <p class="figure-title">Рисунок 5</p>
+    <p class="figure-caption">Структура рынка HRTech-решений для найма и адаптации персонала</p>
+
+    <div class="center-block">Рынок HRTech: найм и адаптация</div>
+
+    <div class="grid">
+      <div class="segment naim">
+        <h4>Найм и рекрутинг</h4>
+        <ul>
+          <li>ATS (корпоративные и массовые)</li>
+          <li>Парсинг и скрининг резюме</li>
+          <li>NLP / семантический подбор</li>
+          <li>Видеособеседования</li>
+          <li>Интеграция с job-бордами</li>
+        </ul>
+      </div>
+      <div class="segment adapt">
+        <h4>Адаптация и онбординг</h4>
+        <ul>
+          <li>Онбординг-платформы</li>
+          <li>LMS с модулем адаптации</li>
+          <li>Чат-боты для новичков</li>
+          <li>Чек-листы и сценарии</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

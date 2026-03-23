@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рисунок 2 — Применение технологий ИИ в процессах найма и адаптации</title>
+  <style>
+    :root {
+      --hr-navy: #1e3a5f;
+      --hr-border: #e2e8f0;
+      --hr-accent: #0f766e;
+      --hr-bg: #f8fafc;
+      --hr-card: #ffffff;
+      --hr-text: #334155;
+      --hr-text-light: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      overflow-x: hidden;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--hr-bg);
+      color: var(--hr-text);
+      padding: 2rem;
+      line-height: 1.5;
+    }
+    .figure {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--hr-card);
+      border: 1px solid var(--hr-border);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(30, 58, 95, 0.06);
+      overflow: hidden;
+    }
+    .figure-title { font-size: 0.85rem; color: var(--hr-text-light); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .figure-caption { font-size: 0.95rem; font-weight: 600; color: var(--hr-navy); margin-bottom: 1.25rem; }
+    .center-block {
+      text-align: center;
+      padding: 0.75rem 1rem;
+      background: #64748b;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      border: 1px solid var(--hr-border);
+      border-radius: 6px;
+      padding: 1rem;
+      background: #fafafa;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .card h3 {
+      font-size: 0.85rem;
+      color: var(--hr-navy);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--hr-border);
+    }
+    .card ul {
+      list-style: none;
+      font-size: 0.78rem;
+      color: var(--hr-text);
+    }
+    .card li {
+      padding: 0.2rem 0;
+      padding-left: 0.85rem;
+      position: relative;
+      word-wrap: break-word;
+    }
+    .card li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      width: 4px;
+      height: 4px;
+      background: var(--hr-accent);
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="figure">
+    <p class="figure-title">Рисунок 2</p>
+    <p class="figure-caption">Применение технологий ИИ в процессах найма и адаптации</p>
+
+    <div class="center-block">Технологии искусственного интеллекта в HR-менеджменте</div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Найм и рекрутинг</h3>
+        <ul>
+          <li>NLP: извлечение данных из резюме (образование, опыт, навыки)</li>
+          <li>Классификация и ранжирование кандидатов по вакансии</li>
+          <li>Сопоставление с таксономией компетенций</li>
+          <li>Предсказание успешности найма по историческим данным</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Адаптация и онбординг</h3>
+        <ul>
+          <li>Персонализация программ по роли и подразделению</li>
+          <li>Рекомендательные правила и сценарии шагов</li>
+          <li>Чат-боты и интерактивные сценарии для новичков</li>
+          <li>Контроль прохождения этапов и обратная связь</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

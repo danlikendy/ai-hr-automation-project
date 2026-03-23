@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рисунок 6 — Компоненты расчёта ROI при внедрении AI-систем в HR-процессы</title>
+  <style>
+    :root {
+      --hr-navy: #1e3a5f;
+      --hr-slate-light: #64748b;
+      --hr-bg: #f8fafc;
+      --hr-card: #ffffff;
+      --hr-border: #e2e8f0;
+      --hr-accent: #0f766e;
+      --hr-text: #334155;
+      --hr-text-light: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      overflow-x: hidden;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--hr-bg);
+      color: var(--hr-text);
+      padding: 2rem;
+      line-height: 1.5;
+    }
+    .figure {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--hr-card);
+      border: 1px solid var(--hr-border);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(30, 58, 95, 0.06);
+      overflow: hidden;
+    }
+    .figure-title { font-size: 0.85rem; color: var(--hr-text-light); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .figure-caption { font-size: 0.95rem; font-weight: 600; color: var(--hr-navy); margin-bottom: 1.25rem; }
+    .roi-formula {
+      text-align: center;
+      padding: 1rem;
+      background: #f1f5f9;
+      border: 1px solid var(--hr-border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--hr-navy);
+      margin-bottom: 1.25rem;
+    }
+    .blocks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 500px) { .blocks { grid-template-columns: 1fr; } }
+    .block {
+      border: 1px solid var(--hr-border);
+      border-radius: 6px;
+      padding: 1rem;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .block.benefits { border-left: 4px solid var(--hr-accent); background: #f0fdfa; }
+    .block.costs { border-left: 4px solid var(--hr-slate-light); background: #f8fafc; }
+    .block h4 {
+      font-size: 0.85rem;
+      color: var(--hr-navy);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .block ul {
+      list-style: none;
+      font-size: 0.78rem;
+      color: var(--hr-text);
+    }
+    .block li {
+      padding: 0.2rem 0;
+      padding-left: 0.85rem;
+      position: relative;
+    }
+    .block li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      width: 4px;
+      height: 4px;
+      background: var(--hr-navy);
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+  <div class="figure">
+    <p class="figure-title">Рисунок 6</p>
+    <p class="figure-caption">Компоненты расчёта ROI при внедрении AI-систем в HR-процессы</p>
+
+    <div class="roi-formula">ROI = (Выгоды − Затраты) / Затраты × 100%</div>
+
+    <div class="blocks">
+      <div class="block benefits">
+        <h4>Выгоды</h4>
+        <ul>
+          <li>Сокращение времени первичного отбора</li>
+          <li>Снижение трудозатрат рекрутеров</li>
+          <li>Уменьшение досрочных увольнений</li>
+          <li>Повышение качества подбора</li>
+        </ul>
+      </div>
+      <div class="block costs">
+        <h4>Затраты</h4>
+        <ul>
+          <li>Лицензии или разработка</li>
+          <li>Внедрение и настройка</li>
+          <li>Обучение пользователей</li>
+          <li>Поддержка и сопровождение</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

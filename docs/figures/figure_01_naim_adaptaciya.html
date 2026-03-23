@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рисунок 1 — Взаимосвязь процессов найма и адаптации и зоны автоматизации</title>
+  <style>
+    :root {
+      --hr-navy: #1e3a5f;
+      --hr-slate-light: #64748b;
+      --hr-bg: #f8fafc;
+      --hr-card: #ffffff;
+      --hr-border: #e2e8f0;
+      --hr-accent: #0f766e;
+      --hr-text: #334155;
+      --hr-text-light: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      overflow-x: hidden;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--hr-bg);
+      color: var(--hr-text);
+      padding: 2rem;
+      line-height: 1.5;
+    }
+    .figure {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--hr-card);
+      border: 1px solid var(--hr-border);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(30, 58, 95, 0.06);
+      overflow: hidden;
+    }
+    .figure-title {
+      font-size: 0.85rem;
+      color: var(--hr-text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .figure-caption {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--hr-navy);
+      margin-bottom: 1.25rem;
+    }
+    .row-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--hr-text-light);
+      margin-bottom: 0.5rem;
+    }
+    .flow {
+      display: grid;
+      gap: 0.4rem 0.5rem;
+      margin-bottom: 1.25rem;
+      align-items: center;
+    }
+    .flow-naim {
+      grid-template-columns: auto 20px auto 20px auto 20px auto 20px auto 20px auto;
+    }
+    .flow-adapt {
+      grid-template-columns: auto 20px auto 20px auto 20px auto 20px auto;
+    }
+    .flow .block {
+      padding: 0.6rem 0.5rem;
+      text-align: center;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--hr-navy);
+      border: 1px solid var(--hr-border);
+      background: var(--hr-card);
+      min-width: 0;
+    }
+    .flow .block.process { background: #f1f5f9; border-color: var(--hr-slate-light); }
+    .flow .block.auto { background: #ccfbf1; border-color: var(--hr-accent); }
+    .flow .arrow {
+      text-align: center;
+      color: var(--hr-slate-light);
+      font-size: 0.85rem;
+    }
+    .zone-legend {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--hr-border);
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--hr-text-light);
+    }
+    .zone-legend span { display: flex; align-items: center; gap: 0.4rem; }
+    .zone-legend .dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+    .zone-legend .dot.process { background: var(--hr-slate-light); }
+    .zone-legend .dot.auto { background: var(--hr-accent); }
+  </style>
+</head>
+<body>
+  <div class="figure">
+    <p class="figure-title">Рисунок 1</p>
+    <p class="figure-caption">Взаимосвязь процессов найма и адаптации и зоны автоматизации</p>
+
+    <p class="row-label">Процесс найма</p>
+    <div class="flow flow-naim">
+      <div class="block process">Заявка на вакансию</div>
+      <span class="arrow">→</span>
+      <div class="block process">Публикация, поиск</div>
+      <span class="arrow">→</span>
+      <div class="block auto">Анализ резюме</div>
+      <span class="arrow">→</span>
+      <div class="block auto">Подбор кандидатов</div>
+      <span class="arrow">→</span>
+      <div class="block process">Собеседования</div>
+      <span class="arrow">→</span>
+      <div class="block process">Оффер, выход</div>
+    </div>
+
+    <p class="row-label">Процесс адаптации</p>
+    <div class="flow flow-adapt">
+      <div class="block process">Выход на работу</div>
+      <span class="arrow">→</span>
+      <div class="block auto">Персонализация онбординга</div>
+      <span class="arrow">→</span>
+      <div class="block process">Обучение, введение в роль</div>
+      <span class="arrow">→</span>
+      <div class="block process">Контроль, обратная связь</div>
+      <span class="arrow">→</span>
+      <div class="block process">Завершение адаптации</div>
+    </div>
+
+    <div class="zone-legend">
+      <span><span class="dot process"></span> Ручные / полуавтоматические этапы</span>
+      <span><span class="dot auto"></span> Зоны применения ИИ и автоматизации</span>
+    </div>
+  </div>
+</body>
+</html>
