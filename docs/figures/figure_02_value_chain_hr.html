@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рисунок 2 — Цепочка создания ценности HR-функции «подбор и адаптация» и зоны применения AI-слоя</title>
+  <style>
+    :root {
+      --hr-navy: #1e3a5f;
+      --hr-border: #e2e8f0;
+      --hr-bg: #f8fafc;
+      --hr-card: #ffffff;
+      --hr-accent: #0f766e;
+      --hr-ai: #7c3aed;
+      --hr-text: #334155;
+      --hr-muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--hr-bg);
+      color: var(--hr-text);
+      padding: 2rem;
+      line-height: 1.5;
+    }
+    .figure {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--hr-card);
+      border: 1px solid var(--hr-border);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(30, 58, 95, 0.06);
+    }
+    .figure-title { font-size: 0.85rem; color: var(--hr-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .figure-caption { font-size: 0.95rem; font-weight: 600; color: var(--hr-navy); margin-bottom: 1rem; }
+    .svg-wrap { width: 100%; overflow-x: auto; }
+    svg { font-family: 'Segoe UI', system-ui, sans-serif; display: block; max-width: 100%; height: auto; }
+    .legend {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--hr-border);
+      font-size: 0.78rem;
+      color: var(--hr-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .legend span { display: flex; align-items: center; gap: 0.4rem; }
+    .sw { width: 14px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+    .sw.base { background: #e2e8f0; border: 1px solid #94a3b8; }
+    .sw.ai { background: #ede9fe; border: 2px solid var(--hr-ai); }
+    .sw.sup { background: #f1f5f9; border: 1px dashed #64748b; }
+  </style>
+</head>
+<body>
+  <div class="figure">
+    <p class="figure-title">Рисунок 2</p>
+    <p class="figure-caption">Цепочка создания ценности HR-функции «подбор и адаптация» и зоны применения AI-слоя</p>
+    <div class="svg-wrap">
+      <svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Value Chain HR">
+        <text x="10" y="22" fill="#64748b" font-size="11" font-weight="600">Основные процессы (поток ценности)</text>
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+          <marker id="arrAi" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7c3aed"/></marker>
+        </defs>
+        <!-- primary chain -->
+        <g transform="translate(10,36)">
+          <rect x="0" y="0" width="88" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="44" y="27" text-anchor="middle" font-size="10" fill="#1e3a5f">Планир. потребн.</text>
+          <line x1="88" y1="22" x2="108" y2="22" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="108" y="0" width="72" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="144" y="27" text-anchor="middle" font-size="10" fill="#1e3a5f">Сорсинг</text>
+          <line x1="180" y1="22" x2="200" y2="22" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="200" y="0" width="100" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="250" y="20" text-anchor="middle" font-size="10" fill="#5b21b6">Парсинг /</text><text x="250" y="33" text-anchor="middle" font-size="10" fill="#5b21b6">скрининг</text>
+          <line x1="300" y1="22" x2="320" y2="22" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arrAi)"/>
+          <rect x="320" y="0" width="104" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="372" y="20" text-anchor="middle" font-size="10" fill="#5b21b6">Оценка /</text><text x="372" y="33" text-anchor="middle" font-size="10" fill="#5b21b6">shortlist</text>
+          <line x1="424" y1="22" x2="444" y2="22" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="444" y="0" width="96" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="492" y="20" text-anchor="middle" font-size="10" fill="#1e3a5f">Интервью /</text><text x="492" y="33" text-anchor="middle" font-size="10" fill="#1e3a5f">оффер</text>
+          <line x1="540" y1="22" x2="560" y2="22" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="560" y="0" width="92" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/><text x="606" y="20" text-anchor="middle" font-size="10" fill="#5b21b6">Онбординг</text><text x="606" y="33" text-anchor="middle" font-size="10" fill="#5b21b6">(персонал.)</text>
+          <line x1="652" y1="22" x2="672" y2="22" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+          <rect x="672" y="0" width="118" height="44" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="731" y="20" text-anchor="middle" font-size="10" fill="#1e3a5f">Выход на план.</text><text x="731" y="33" text-anchor="middle" font-size="10" fill="#1e3a5f">производительность</text>
+        </g>
+        <text x="10" y="118" fill="#64748b" font-size="11" font-weight="600">Поддерживающие процессы</text>
+        <g transform="translate(10,128)">
+          <rect x="0" y="0" width="168" height="40" rx="6" fill="#fafafa" stroke="#94a3b8" stroke-dasharray="4 2"/><text x="84" y="25" text-anchor="middle" font-size="10" fill="#475569">ИТ: ATS,1С:ЗУП, LMS, хранилища</text>
+          <rect x="184" y="0" width="140" height="40" rx="6" fill="#fafafa" stroke="#94a3b8" stroke-dasharray="4 2"/><text x="254" y="25" text-anchor="middle" font-size="10" fill="#475569">HR-аналитика, BI</text>
+          <rect x="340" y="0" width="130" height="40" rx="6" fill="#fafafa" stroke="#94a3b8" stroke-dasharray="4 2"/><text x="405" y="25" text-anchor="middle" font-size="10" fill="#475569">ИБ и ПДн (ФЗ-152)</text>
+          <rect x="486" y="0" width="118" height="40" rx="6" fill="#fafafa" stroke="#94a3b8" stroke-dasharray="4 2"/><text x="545" y="25" text-anchor="middle" font-size="10" fill="#475569">Финансы: CPH, бюджет</text>
+          <rect x="618" y="0" width="172" height="40" rx="6" fill="#fafafa" stroke="#94a3b8" stroke-dasharray="4 2"/><text x="704" y="25" text-anchor="middle" font-size="10" fill="#475569">Справочники компетенций</text>
+        </g>
+        <line x1="10" y1="195" x2="890" y2="195" stroke="#e2e8f0"/>
+        <text x="10" y="218" fill="#64748b" font-size="10">AI-слой: NER и нормализация на этапе парсинга; ранжирование с объяснимостью на этапе shortlist; правила/рекомендации на этапе онбординга.</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><span class="sw base"></span> Операционный этап без акцента на ИИ</span>
+      <span><span class="sw ai"></span> Зона типичного применения AI-слоя в пилоте</span>
+      <span><span class="sw sup"></span> Поддерживающие функции (сквозные)</span>
+    </div>
+  </div>
+</body>
+</html>

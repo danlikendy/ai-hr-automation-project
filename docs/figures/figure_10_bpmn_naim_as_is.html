@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рисунок 10 — BPMN AS-IS процесса найма</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Inter, system-ui, sans-serif; background: #f1f5f9; padding: 1.5rem; }
+    .wrap { max-width: 1180px; margin: 0 auto; background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 24px rgba(15,23,42,.07); overflow: hidden; }
+    .hdr { padding: 1.25rem 1.5rem; border-bottom: 1px solid #e2e8f0; background: linear-gradient(180deg,#fff,#f8fafc); }
+    .hdr .t1 { font-size: .7rem; font-weight: 600; letter-spacing: .08em; color: #64748b; text-transform: uppercase; }
+    .hdr .t2 { font-size: 1rem; font-weight: 600; margin-top: .35rem; max-width: 56rem; color: #0f172a; }
+    .svg-box { padding: 1rem; overflow-x: auto; background: #fafafa; }
+    svg { display: block; min-width: 1000px; margin: 0 auto; }
+    .legend { padding: 1rem 1.5rem 1.2rem; font-size: .78rem; color: #475569; border-top: 1px solid #e2e8f0; line-height: 1.55; }
+    .legend strong { color: #0f172a; }
+    .row { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: .65rem; }
+    .chip { display: inline-flex; align-items: center; gap: .45rem; font-size: .76rem; }
+    .sw { width: 16px; height: 16px; border-radius: 4px; border: 2px solid #94a3b8; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hdr">
+      <p class="t1">Рисунок 10</p>
+      <p class="t2">BPMN AS-IS: ручной скрининг и shortlist вне единого профиля кандидата, согласование с руководителем и повторный ввод в LMS / 1С</p>
+    </div>
+    <div class="svg-box">
+      <svg viewBox="0 0 1000 430" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="m" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#1e293b"/></marker>
+          <marker id="md" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#94a3b8"/></marker>
+          <filter id="sd"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity=".1"/></filter>
+        </defs>
+
+        <text x="152" y="20" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#0f172a">Пул: процесс найма (AS-IS)</text>
+        <rect x="144" y="30" width="828" height="320" rx="8" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+        <line x1="228" y1="30" x2="228" y2="350" stroke="#0f172a" stroke-width="2"/>
+        <line x1="144" y1="86" x2="972" y2="86" stroke="#cbd5e1"/>
+        <line x1="144" y1="156" x2="972" y2="156" stroke="#cbd5e1"/>
+        <line x1="144" y1="226" x2="972" y2="226" stroke="#cbd5e1"/>
+        <line x1="144" y1="296" x2="972" y2="296" stroke="#cbd5e1"/>
+
+        <text x="150" y="116" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#334155">Кандидат</text>
+        <text x="150" y="186" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#334155">Рекрутер</text>
+        <text x="150" y="256" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#334155">Наним. рук.</text>
+        <text x="150" y="326" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#334155">HR</text>
+
+        <!-- Candidate -->
+        <circle cx="264" cy="108" r="10" fill="#22c55e" stroke="#15803d" stroke-width="2" filter="url(#sd)"/>
+        <rect x="288" y="86" width="108" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2" filter="url(#sd)"/>
+        <text x="342" y="105" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" fill="#334155">Отклик</text>
+        <text x="342" y="119" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#64748b">вакансия</text>
+        <line x1="274" y1="108" x2="288" y2="108" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m)"/>
+        <path d="M396 108 L420 108 L420 132 L288 132 L288 178" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m)"/>
+
+        <!-- Recruiter row y=178 -->
+        <rect x="288" y="156" width="124" height="44" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" filter="url(#sd)"/>
+        <text x="350" y="174" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#713f12">Ручной скрининг</text>
+        <text x="350" y="188" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#854d0e">почта, файлы</text>
+
+        <line x1="412" y1="178" x2="428" y2="178" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m)"/>
+
+        <rect x="428" y="156" width="118" height="44" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" filter="url(#sd)"/>
+        <text x="487" y="174" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#713f12">Сопоставление</text>
+        <text x="487" y="188" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#854d0e">с вакансией</text>
+
+        <line x1="546" y1="178" x2="562" y2="178" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m)"/>
+
+        <rect x="562" y="156" width="130" height="44" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" filter="url(#sd)"/>
+        <text x="627" y="174" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#713f12">Shortlist</text>
+        <text x="627" y="188" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#854d0e">Excel, переписка</text>
+
+        <path d="M692 178 L692 214 L708 214 L708 226" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m)"/>
+
+        <!-- HM -->
+        <rect x="632" y="226" width="152" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2" filter="url(#sd)"/>
+        <text x="708" y="244" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#334155">Согласование</text>
+        <text x="708" y="258" text-anchor="middle" font-family="Inter,sans-serif" font-size="8" fill="#64748b">списка к интервью</text>
+
+        <line x1="708" y1="270" x2="708" y2="282" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m)"/>
+
+        <path d="M708 282 L722 302 L708 322 L694 302 Z" fill="#fff" stroke="#1e293b" stroke-width="2" filter="url(#sd)"/>
+        <text x="708" y="307" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#1e293b">×</text>
+
+        <path d="M694 302 L640 302 L640 178 L562 178" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#md)"/>
+        <text x="600" y="296" font-family="Inter,sans-serif" font-size="8" fill="#64748b">Нет</text>
+
+        <path d="M722 302 L748 302 L748 178 L770 178" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m)"/>
+        <text x="758" y="292" font-family="Inter,sans-serif" font-size="9" font-weight="600" fill="#059669">Да</text>
+
+        <!-- Offer -->
+        <rect x="770" y="156" width="92" height="44" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2" filter="url(#sd)"/>
+        <text x="816" y="182" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="600" fill="#334155">Оффер</text>
+
+        <path d="M816 200 L816 248 L350 248 L350 296" fill="none" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m)"/>
+
+        <!-- HR -->
+        <rect x="288" y="296" width="184" height="48" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" filter="url(#sd)"/>
+        <text x="380" y="316" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" fill="#713f12">Повторный ввод профиля</text>
+        <text x="380" y="330" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" fill="#854d0e">LMS / 1С ЗУП</text>
+
+        <line x1="472" y1="320" x2="510" y2="320" stroke="#1e293b" stroke-width="1.5" marker-end="url(#m)"/>
+
+        <circle cx="532" cy="320" r="11" fill="#fff" stroke="#dc2626" stroke-width="2.5" filter="url(#sd)"/>
+        <circle cx="532" cy="320" r="5" fill="#fecaca"/>
+      </svg>
+    </div>
+    <div class="legend">
+      <strong>Нотация BPMN 2.0 (упрощённо).</strong> Дорожки разделяют зоны ответственности. Жёлтая заливка отмечает шаги, где данные обрабатываются вручную и не скреплены единым идентификатором кандидата в учётных системах. Исключающий шлюз у нанимающего руководителя моделирует решение о прохождении shortlist: отрицательная ветка возвращает поток к пересборке списка, положительная — к выпуску оффера и далее к обязательному переносу сведений в HR-системы вручную.
+      <div class="row">
+        <span class="chip"><span class="sw" style="background:#fef9c3;border-color:#ca8a04"></span>Ручной труд и риск дублирования данных</span>
+        <span class="chip"><span class="sw" style="background:#f1f5f9;border-color:#64748b"></span>Задача без сквозной цифровой траектории профиля</span>
+        <span class="chip"><span class="sw" style="background:#fff;border-color:#1e293b"></span>Шлюз XOR (да / нет)</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

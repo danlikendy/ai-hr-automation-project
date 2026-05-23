@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рисунок 14 — Архитектура прототипа и потоки данных</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --card: #ffffff;
+      --bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 1.25rem;
+      line-height: 1.45;
+    }
+    .figure {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem 1.5rem;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+    }
+    .figure-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+    .figure-caption {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+    .svg-wrap {
+      width: 100%;
+      overflow: auto;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fafbfc 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+    }
+    .svg-wrap svg { display: block; width: 100%; height: auto; min-height: 520px; }
+    .note {
+      margin-top: 0.85rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 0.65rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="figure">
+    <p class="figure-title">Рисунок 14</p>
+    <p class="figure-caption">Архитектурные контуры прототипа системы и потоки данных между модулями найма и адаптации</p>
+
+    <div class="svg-wrap">
+      <!--
+        Геометрия среднего ряда: онбординг x=298..658 (w=360), зазор 12px, UI HR x=670..838 — без наложения.
+        Маркеры: userSpaceOnUse, маленький треугольник; линии 1.35px.
+        Правый спайн x=1080; подписи x≥900 от края блоков UI.
+      -->
+      <svg viewBox="0 0 1180 600" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Segoe UI, system-ui, sans-serif">
+        <defs>
+          <!-- Компактные наконечники (не раздуваются от strokeWidth) -->
+          <marker id="arr-main" markerUnits="userSpaceOnUse" markerWidth="5" markerHeight="5" refX="4.2" refY="2.5" orient="auto">
+            <path d="M0,0 L5,2.5 L0,5 Z" fill="#0f766e"/>
+          </marker>
+          <marker id="arr-ui" markerUnits="userSpaceOnUse" markerWidth="5" markerHeight="5" refX="4.2" refY="2.5" orient="auto">
+            <path d="M0,0 L5,2.5 L0,5 Z" fill="#0369a1"/>
+          </marker>
+          <marker id="arr-dash" markerUnits="userSpaceOnUse" markerWidth="4.5" markerHeight="4.5" refX="3.8" refY="2.25" orient="auto">
+            <path d="M0,0 L4.5,2.25 L0,4.5 Z" fill="#64748b"/>
+          </marker>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity="0.07"/>
+          </filter>
+        </defs>
+
+        <text x="590" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Логические модули и границы ответственности (прототип)</text>
+
+        <!-- Центр онбординга: 298 + 360/2 = 478 -->
+        <g id="layer-edges" fill="none" stroke-linecap="square" stroke-linejoin="round">
+          <path d="M 280 118 L 298 118" stroke="#0f766e" stroke-width="1.35" marker-end="url(#arr-main)"/>
+          <path d="M 466 118 L 484 118" stroke="#0f766e" stroke-width="1.35" marker-end="url(#arr-main)"/>
+          <path d="M 652 118 L 670 118" stroke="#0f766e" stroke-width="1.35" marker-end="url(#arr-main)"/>
+
+          <path d="M 568 154 L 568 198 L 478 198 L 478 212" stroke="#0f766e" stroke-width="1.35" marker-end="url(#arr-main)"/>
+          <path d="M 754 154 L 754 212" stroke="#0369a1" stroke-width="1.35" marker-end="url(#arr-ui)"/>
+          <path d="M 478 286 L 478 340" stroke="#0f766e" stroke-width="1.35" marker-end="url(#arr-main)"/>
+
+          <path d="M 196 154 L 196 174 L 52 174 L 52 304 L 382 304 L 382 340" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#arr-dash)"/>
+          <path d="M 382 154 L 382 182 L 52 182 L 52 312 L 430 312 L 430 340" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#arr-dash)"/>
+          <path d="M 754 154 L 754 176 L 1080 176 L 1080 318 L 724 318 L 724 340" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#arr-dash)"/>
+          <path d="M 754 286 L 754 302 L 1080 302 L 1080 332 L 786 332 L 786 340" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#arr-dash)"/>
+        </g>
+
+        <g id="layer-nodes" filter="url(#soft)">
+          <rect x="112" y="82" width="168" height="72" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="196" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Приём документов</text>
+          <text x="196" y="121" text-anchor="middle" font-size="9.5" fill="#64748b">текст / файлы · REST</text>
+          <text x="196" y="136" text-anchor="middle" font-size="8.5" fill="#94a3b8">метаданные · кодировка</text>
+
+          <rect x="298" y="82" width="168" height="72" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="382" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">NLP-слой</text>
+          <text x="382" y="121" text-anchor="middle" font-size="9.5" fill="#64748b">поля · таксономия навыков</text>
+          <text x="382" y="136" text-anchor="middle" font-size="8.5" fill="#94a3b8">эвристики; задел NER/LLM</text>
+
+          <rect x="484" y="82" width="168" height="72" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="568" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Сопоставление с вакансией</text>
+          <text x="568" y="121" text-anchor="middle" font-size="9.5" fill="#64748b">скоринг · shortlist</text>
+          <text x="568" y="136" text-anchor="middle" font-size="8.5" fill="#94a3b8">объяснимость критериев</text>
+
+          <rect x="670" y="82" width="168" height="72" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.25"/>
+          <text x="754" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">UI рекрутера</text>
+          <text x="754" y="128" text-anchor="middle" font-size="9" fill="#075985">анализ · отбор · веса</text>
+
+          <!-- w=360 → правый край 658; до HR (670) зазор 12px -->
+          <rect x="298" y="212" width="360" height="74" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="478" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Планирование онбординга</text>
+          <text x="478" y="254" text-anchor="middle" font-size="9.5" fill="#64748b">пробелы → шаги · сроки · владельцы</text>
+          <text x="478" y="270" text-anchor="middle" font-size="8.5" fill="#94a3b8">правила: подразделение / уровень</text>
+
+          <rect x="670" y="212" width="168" height="74" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.25"/>
+          <text x="754" y="240" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4a6e">UI HR / HRBP</text>
+          <text x="754" y="258" text-anchor="middle" font-size="9" fill="#075985">утверждение траектории</text>
+
+          <rect x="298" y="340" width="540" height="80" rx="12" fill="#ecfdf5" stroke="#047857" stroke-width="1.75"/>
+          <text x="568" y="370" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Единое хранилище профиля (кандидат → сотрудник)</text>
+          <text x="568" y="390" text-anchor="middle" font-size="9.5" fill="#047857">ID · версии правил · журнал решений и override</text>
+          <text x="568" y="406" text-anchor="middle" font-size="8.5" fill="#6ee7b7">контракт для LMS / ЗУП (пилот — логический; см. рис. 8)</text>
+        </g>
+
+        <rect x="112" y="448" width="288" height="78" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+        <text x="124" y="466" font-size="9" font-weight="700" fill="#475569">Условные обозначения</text>
+        <line x1="124" y1="478" x2="154" y2="478" stroke="#0f766e" stroke-width="1.35" marker-end="url(#arr-main)"/>
+        <text x="162" y="482" font-size="8.5" fill="#64748b">основной поток обработки</text>
+        <line x1="124" y1="494" x2="154" y2="494" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#arr-dash)"/>
+        <text x="162" y="498" font-size="8.5" fill="#64748b">фиксация в хранилище</text>
+        <line x1="124" y1="510" x2="154" y2="510" stroke="#0369a1" stroke-width="1.35" marker-end="url(#arr-ui)"/>
+        <text x="162" y="514" font-size="8.5" fill="#64748b">presentation-слой</text>
+
+        <text x="430" y="466" font-size="8.5" fill="#64748b">API: FastAPI (JSON) · UI: React (Vite)</text>
+        <text x="430" y="484" font-size="8.5" fill="#64748b">Внешние коннекторы: пилот — файлы/REST; целевой контур — ATS, 1С:ЗУП, LMS</text>
+
+        <g id="layer-labels" font-size="7.5" font-weight="600">
+          <rect x="258" y="48" width="54" height="15" rx="3" fill="#ffffff" stroke="#ccfbf1"/>
+          <text x="285" y="59" text-anchor="middle" fill="#0f766e">сырьё</text>
+          <rect x="444" y="48" width="64" height="15" rx="3" fill="#ffffff" stroke="#ccfbf1"/>
+          <text x="476" y="59" text-anchor="middle" fill="#0f766e">структура</text>
+          <rect x="628" y="48" width="86" height="15" rx="3" fill="#ffffff" stroke="#ccfbf1"/>
+          <text x="671" y="59" text-anchor="middle" fill="#0f766e">пакет оценки</text>
+
+          <!-- Правый край UI 838; подписи от x=900 -->
+          <rect x="900" y="182" width="132" height="30" rx="4" fill="#ffffff" stroke="#ccfbf1"/>
+          <text x="966" y="194" text-anchor="middle" fill="#0f766e">профиль и пробелы</text>
+          <text x="966" y="206" text-anchor="middle" fill="#0f766e">компетенций</text>
+
+          <rect x="900" y="222" width="132" height="15" rx="3" fill="#ffffff" stroke="#bae6fd"/>
+          <text x="966" y="233" text-anchor="middle" fill="#0369a1">передача контекста</text>
+
+          <rect x="6" y="158" width="96" height="14" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="54" y="168" text-anchor="middle" fill="#64748b">шина записи</text>
+          <rect x="6" y="286" width="104" height="32" rx="4" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="58" y="300" text-anchor="middle" fill="#64748b">исходный артефакт</text>
+          <text x="58" y="312" text-anchor="middle" fill="#64748b">норм. профиль</text>
+
+          <rect x="900" y="282" width="132" height="15" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="966" y="293" text-anchor="middle" fill="#64748b">решения и аудит</text>
+          <rect x="900" y="312" width="132" height="15" rx="3" fill="#ffffff" stroke="#e2e8f0"/>
+          <text x="966" y="323" text-anchor="middle" fill="#64748b">утверждения HR</text>
+
+          <rect x="340" y="308" width="92" height="15" rx="3" fill="#ffffff" stroke="#ccfbf1"/>
+          <text x="386" y="319" text-anchor="middle" fill="#0f766e">план адаптации</text>
+        </g>
+      </svg>
+    </div>
+
+    <p class="note">Логическая декомпозиция модулей прототипа; физическое развёртывание определяется ограничениями пилота и ИТ-ландшафта заказчика. Средний ряд: ширина блока онбординга ограничена, чтобы гарантировать визуальный зазор до колонки UI HR.</p>
+  </div>
+</body>
+</html>

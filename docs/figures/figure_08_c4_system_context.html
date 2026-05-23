@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рисунок 8 — Диаграмма системного контекста прототипа (C4 Level 1)</title>
+  <style>
+    :root {
+      --hr-navy: #1e3a5f;
+      --hr-border: #e2e8f0;
+      --hr-bg: #f8fafc;
+      --hr-card: #ffffff;
+      --hr-text: #334155;
+      --hr-muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--hr-bg);
+      color: var(--hr-text);
+      padding: 2rem;
+      line-height: 1.5;
+    }
+    .figure {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--hr-card);
+      border: 1px solid var(--hr-border);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(30, 58, 95, 0.06);
+    }
+    .figure-title { font-size: 0.85rem; color: var(--hr-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .figure-caption { font-size: 0.95rem; font-weight: 600; color: var(--hr-navy); margin-bottom: 1rem; }
+    .note { margin-top: 1rem; font-size: 0.78rem; color: var(--hr-muted); border-top: 1px solid var(--hr-border); padding-top: 0.75rem; }
+    svg { display: block; max-width: 100%; height: auto; font-family: 'Segoe UI', system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="figure">
+    <p class="figure-title">Рисунок 8</p>
+    <p class="figure-caption">Диаграмма системного контекста прототипа (C4 Level 1)</p>
+    <svg viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="m1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker>
+      </defs>
+      <!-- central system -->
+      <rect x="300" y="180" width="200" height="110" rx="8" fill="#1e3a5f" stroke="#0f172a" stroke-width="2"/>
+      <text x="400" y="218" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">AI-прототип HR</text>
+      <text x="400" y="238" text-anchor="middle" fill="#cbd5e1" font-size="10">парсинг · скоринг · онбординг</text>
+      <text x="400" y="258" text-anchor="middle" fill="#94a3b8" font-size="9">[программная система]</text>
+
+      <!-- people -->
+      <rect x="340" y="40" width="120" height="56" rx="4" fill="#e0f2fe" stroke="#0284c7"/>
+      <text x="400" y="62" text-anchor="middle" font-size="10" fill="#0c4a6e" font-weight="600">Рекрутер</text>
+      <text x="400" y="76" text-anchor="middle" font-size="9" fill="#0369a1">Просматривает shortlist,</text>
+      <text x="400" y="88" text-anchor="middle" font-size="9" fill="#0369a1">override, объяснения</text>
+      <line x1="400" y1="96" x2="400" y2="180" stroke="#64748b" marker-end="url(#m1)"/>
+
+      <rect x="60" y="320" width="120" height="52" rx="4" fill="#e0f2fe" stroke="#0284c7"/>
+      <text x="120" y="342" text-anchor="middle" font-size="10" fill="#0c4a6e" font-weight="600">HR-менеджер</text>
+      <text x="120" y="358" text-anchor="middle" font-size="9" fill="#0369a1">План адаптации</text>
+      <line x1="180" y1="346" x2="300" y2="250" stroke="#64748b" marker-end="url(#m1)"/>
+
+      <!-- external systems -->
+      <rect x="40" y="160" width="150" height="70" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+      <text x="115" y="185" text-anchor="middle" font-size="10" fill="#334155" font-weight="600">Источники резюме</text>
+      <text x="115" y="200" text-anchor="middle" font-size="9" fill="#475569">hh, почта, файлы</text>
+      <line x1="190" y1="195" x2="300" y2="220" stroke="#64748b" marker-end="url(#m1)"/>
+
+      <rect x="610" y="160" width="150" height="70" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+      <text x="685" y="185" text-anchor="middle" font-size="10" fill="#334155" font-weight="600">ATS</text>
+      <text x="685" y="200" text-anchor="middle" font-size="9" fill="#475569">статусы кандидата</text>
+      <line x1="610" y1="195" x2="500" y2="220" stroke="#64748b" marker-end="url(#m1)"/>
+
+      <rect x="580" y="320" width="170" height="70" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+      <text x="665" y="345" text-anchor="middle" font-size="10" fill="#334155" font-weight="600">1С:ЗУП / кадровый учёт</text>
+      <text x="665" y="360" text-anchor="middle" font-size="9" fill="#475569">профиль нанятого</text>
+      <line x1="580" y1="340" x2="500" y2="270" stroke="#64748b" marker-end="url(#m1)"/>
+
+      <rect x="320" y="360" width="160" height="56" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+      <text x="400" y="382" text-anchor="middle" font-size="10" fill="#334155" font-weight="600">LMS / хранилище</text>
+      <text x="400" y="398" text-anchor="middle" font-size="9" fill="#475569">материалы онбординга</text>
+      <line x1="400" y1="360" x2="400" y2="290" stroke="#64748b" marker-end="url(#m1)"/>
+
+      <rect x="600" y="40" width="160" height="52" rx="6" fill="#fef3c7" stroke="#b45309"/>
+      <text x="680" y="62" text-anchor="middle" font-size="10" fill="#78350f" font-weight="600">SSO / IAM</text>
+      <text x="680" y="78" text-anchor="middle" font-size="9" fill="#92400e">аутентификация</text>
+      <line x1="600" y1="70" x2="480" y2="180" stroke="#b45309" stroke-dasharray="4 3" marker-end="url(#m1)"/>
+    </svg>
+    <p class="note">Граница системы: внутри — интеллектуальная обработка и объяснения; снаружи — юридически значимые учётные системы и каналы откликов. Интеграции на пилоте могут быть упрощены (файл/API).</p>
+  </div>
+</body>
+</html>

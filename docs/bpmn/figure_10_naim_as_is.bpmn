@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_Fig10_ASIS" targetNamespace="http://vk.hr/bpmn/as-is" exporter="bpmn-js (https://demo.bpmn.io)" exporterVersion="18.13.2">
+  <bpmn:collaboration id="Collaboration_ASIS">
+    <bpmn:participant id="Participant_Pool_ASIS" name="Найм персонала – AS-IS (фрагментарная цифровизация)" processRef="Process_ASIS" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_ASIS" isExecutable="false">
+    <bpmn:documentation>Ручной скрининг, расхождение версий профиля между Excel и учётными системами, повторный ввод в LMS/1С. Разметка DI рассчитана под Red Hat BPMN Editor: увеличенные зазоры, широкие задачи для кириллицы.</bpmn:documentation>
+    <bpmn:laneSet id="LaneSet_ASIS">
+      <bpmn:lane id="Lane_HR" name="HR / кадровый учёт">
+        <bpmn:flowNodeRef>End_Stopped</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ManualLMS_ZUP</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End_Hired</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_HM" name="Нанимающий руководитель">
+        <bpmn:flowNodeRef>Task_HM_ShortlistReview</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_ShortlistOK</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_HM_InterviewDecision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_HireDecision</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Recruiter" name="Рекрутер">
+        <bpmn:flowNodeRef>Task_Screening</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Mapping</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ShortlistExcel</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_PackageForHM</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ReviseShortlist</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_InterviewLogistics</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_OfferPrep</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Candidate" name="Кандидат">
+        <bpmn:flowNodeRef>Start_ASIS</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Otklik</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0y224fx</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start_ASIS" name="Поступил отклик">
+      <bpmn:outgoing>F_01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="F_02" sourceRef="Task_Otklik" targetRef="Task_Screening" />
+    <bpmn:sequenceFlow id="Flow_1ogtvos" sourceRef="Gateway_0y224fx" targetRef="Task_Screening" />
+    <bpmn:sequenceFlow id="F_03" sourceRef="Task_Screening" targetRef="Task_Mapping" />
+    <bpmn:sequenceFlow id="F_01" sourceRef="Start_ASIS" targetRef="Task_Otklik" />
+    <bpmn:sequenceFlow id="F_04" sourceRef="Task_Mapping" targetRef="Task_ShortlistExcel" />
+    <bpmn:sequenceFlow id="F_05" sourceRef="Task_ShortlistExcel" targetRef="Task_PackageForHM" />
+    <bpmn:sequenceFlow id="F_06" sourceRef="Task_PackageForHM" targetRef="Task_HM_ShortlistReview" />
+    <bpmn:sequenceFlow id="Flow_01by338" sourceRef="Task_HM_ShortlistReview" targetRef="GW_ShortlistOK" />
+    <bpmn:sequenceFlow id="F_no_rework" name="Нет, доработка" sourceRef="GW_ShortlistOK" targetRef="Task_ReviseShortlist">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${needsRework == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F_yes_next" name="Да" sourceRef="GW_ShortlistOK" targetRef="Task_InterviewLogistics">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${needsRework == false}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1ajhorl" sourceRef="Task_ReviseShortlist" targetRef="Gateway_0y224fx" />
+    <bpmn:sequenceFlow id="F_08" sourceRef="Task_InterviewLogistics" targetRef="Task_HM_InterviewDecision" />
+    <bpmn:sequenceFlow id="F_hire_yes" name="Оффер" sourceRef="GW_HireDecision" targetRef="Task_OfferPrep">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${decision == 'HIRE'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F_hire_no" name="Отказ" sourceRef="GW_HireDecision" targetRef="End_Stopped">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${decision == 'REJECT'}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1c6kide" sourceRef="Task_OfferPrep" targetRef="Task_ManualLMS_ZUP" />
+    <bpmn:sequenceFlow id="Flow_0ab76ov" sourceRef="Task_ManualLMS_ZUP" targetRef="End_Hired" />
+    <bpmn:userTask id="Task_Otklik" name="Подача отклика и резюме">
+      <bpmn:documentation>Канал: job-борд, почта, реферал; файл часто вне ATS.</bpmn:documentation>
+      <bpmn:incoming>F_01</bpmn:incoming>
+      <bpmn:outgoing>F_02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Screening" name="Ручной скрининг резюме">
+      <bpmn:documentation>Узкое место: неструктурированный текст без нормализации полей.</bpmn:documentation>
+      <bpmn:incoming>F_02</bpmn:incoming>
+      <bpmn:incoming>Flow_1ogtvos</bpmn:incoming>
+      <bpmn:outgoing>F_03</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="Gateway_0y224fx">
+      <bpmn:incoming>Flow_1ajhorl</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ogtvos</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Mapping" name="Сопоставление с текстом вакансии">
+      <bpmn:incoming>F_03</bpmn:incoming>
+      <bpmn:outgoing>F_04</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:manualTask id="Task_ShortlistExcel" name="Shortlist в Excel / переписке">
+      <bpmn:documentation>Нет единого профиля кандидата; версии расходятся.</bpmn:documentation>
+      <bpmn:incoming>F_04</bpmn:incoming>
+      <bpmn:outgoing>F_05</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:userTask id="Task_PackageForHM" name="Передача материалов руководителю">
+      <bpmn:incoming>F_05</bpmn:incoming>
+      <bpmn:outgoing>F_06</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_HM_ShortlistReview" name="Согласование состава shortlist">
+      <bpmn:incoming>F_06</bpmn:incoming>
+      <bpmn:outgoing>Flow_01by338</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_ShortlistOK" name="Shortlist утверждён?">
+      <bpmn:incoming>Flow_01by338</bpmn:incoming>
+      <bpmn:outgoing>F_no_rework</bpmn:outgoing>
+      <bpmn:outgoing>F_yes_next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_ReviseShortlist" name="Доработка списка и коммуникация">
+      <bpmn:incoming>F_no_rework</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ajhorl</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_InterviewLogistics" name="Организация интервью">
+      <bpmn:incoming>F_yes_next</bpmn:incoming>
+      <bpmn:outgoing>F_08</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_HM_InterviewDecision" name="Интервью и решение о допуске">
+      <bpmn:incoming>F_08</bpmn:incoming>
+      <bpmn:outgoing>Flow_0wpv8ih</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_HireDecision" name="Решение о найме">
+      <bpmn:incoming>Flow_0wpv8ih</bpmn:incoming>
+      <bpmn:outgoing>F_hire_yes</bpmn:outgoing>
+      <bpmn:outgoing>F_hire_no</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0wpv8ih" sourceRef="Task_HM_InterviewDecision" targetRef="GW_HireDecision" />
+    <bpmn:userTask id="Task_OfferPrep" name="Подготовка и выпуск оффера">
+      <bpmn:incoming>F_hire_yes</bpmn:incoming>
+      <bpmn:outgoing>Flow_1c6kide</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_Stopped" name="Процесс прекращён">
+      <bpmn:incoming>F_hire_no</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:manualTask id="Task_ManualLMS_ZUP" name="Повторный ввод в LMS и 1С ЗУП">
+      <bpmn:documentation>Разрыв «найм — адаптация»; дублирование атрибутов.</bpmn:documentation>
+      <bpmn:incoming>Flow_1c6kide</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ab76ov</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="End_Hired" name="Найм оформлен (задержка данных)">
+      <bpmn:incoming>Flow_0ab76ov</bpmn:incoming>
+    </bpmn:endEvent>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_ASIS">
+    <bpmndi:BPMNPlane id="BPMNPlane_ASIS" bpmnElement="Collaboration_ASIS">
+      <bpmndi:BPMNShape id="Shape_Participant" bpmnElement="Participant_Pool_ASIS" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1660" height="740" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_C" bpmnElement="Lane_Candidate" isHorizontal="true">
+        <dc:Bounds x="190" y="80" width="1630" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_R" bpmnElement="Lane_Recruiter" isHorizontal="true">
+        <dc:Bounds x="190" y="220" width="1630" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_HM" bpmnElement="Lane_HM" isHorizontal="true">
+        <dc:Bounds x="190" y="420" width="1630" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_HR" bpmnElement="Lane_HR" isHorizontal="true">
+        <dc:Bounds x="190" y="620" width="1630" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start_ASIS">
+        <dc:Bounds x="240" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="215" y="183" width="86" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_10dhovc_di" bpmnElement="Task_Otklik">
+        <dc:Bounds x="340" y="112" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_19kj592_di" bpmnElement="Task_Screening">
+        <dc:Bounds x="450" y="272" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0y224fx_di" bpmnElement="Gateway_0y224fx" isMarkerVisible="true">
+        <dc:Bounds x="505" y="125" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1vxmlve_di" bpmnElement="Task_Mapping">
+        <dc:Bounds x="600" y="272" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1qiosju_di" bpmnElement="Task_ShortlistExcel">
+        <dc:Bounds x="740" y="272" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1ng2men_di" bpmnElement="Task_PackageForHM">
+        <dc:Bounds x="880" y="272" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0utm7se_di" bpmnElement="Task_HM_ShortlistReview">
+        <dc:Bounds x="960" y="475" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW1" bpmnElement="GW_ShortlistOK" isMarkerVisible="true">
+        <dc:Bounds x="1092" y="487" width="56" height="56" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1090" y="556" width="61" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_07at2z4_di" bpmnElement="Task_ReviseShortlist">
+        <dc:Bounds x="1070" y="272" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0gnrmeq_di" bpmnElement="Task_InterviewLogistics">
+        <dc:Bounds x="1210" y="268" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0wlpolf_di" bpmnElement="Task_HM_InterviewDecision">
+        <dc:Bounds x="1300" y="475" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_GW2" bpmnElement="GW_HireDecision" isMarkerVisible="true">
+        <dc:Bounds x="1462" y="487" width="56" height="56" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1412" y="547" width="56" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0jfpb8l_di" bpmnElement="Task_OfferPrep">
+        <dc:Bounds x="1440" y="272" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_EndStop" bpmnElement="End_Stopped">
+        <dc:Bounds x="1470" y="696" width="40" height="40" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1462" y="756" width="57" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_16p6ba5_di" bpmnElement="Task_ManualLMS_ZUP">
+        <dc:Bounds x="1570" y="676" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End1" bpmnElement="End_Hired">
+        <dc:Bounds x="1740" y="696" width="40" height="40" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1718" y="750" width="85" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_F02" bpmnElement="F_02">
+        <di:waypoint x="440" y="156" />
+        <di:waypoint x="500" y="156" />
+        <di:waypoint x="500" y="272" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ogtvos_di" bpmnElement="Flow_1ogtvos">
+        <di:waypoint x="530" y="175" />
+        <di:waypoint x="530" y="272" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F03" bpmnElement="F_03">
+        <di:waypoint x="550" y="316" />
+        <di:waypoint x="600" y="316" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F01" bpmnElement="F_01">
+        <di:waypoint x="276" y="150" />
+        <di:waypoint x="340" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F04" bpmnElement="F_04">
+        <di:waypoint x="700" y="316" />
+        <di:waypoint x="740" y="316" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F05" bpmnElement="F_05">
+        <di:waypoint x="840" y="316" />
+        <di:waypoint x="880" y="316" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F06" bpmnElement="F_06">
+        <di:waypoint x="980" y="316" />
+        <di:waypoint x="1010" y="316" />
+        <di:waypoint x="1010" y="475" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_01by338_di" bpmnElement="Flow_01by338">
+        <di:waypoint x="1060" y="515" />
+        <di:waypoint x="1092" y="515" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Fno" bpmnElement="F_no_rework">
+        <di:waypoint x="1120" y="487" />
+        <di:waypoint x="1120" y="352" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1061" y="458" width="77" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Fyes" bpmnElement="F_yes_next">
+        <di:waypoint x="1148" y="515" />
+        <di:waypoint x="1260" y="515" />
+        <di:waypoint x="1260" y="348" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1198" y="523" width="14" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ajhorl_di" bpmnElement="Flow_1ajhorl">
+        <di:waypoint x="1120" y="272" />
+        <di:waypoint x="1120" y="150" />
+        <di:waypoint x="555" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_F08" bpmnElement="F_08">
+        <di:waypoint x="1310" y="312" />
+        <di:waypoint x="1350" y="312" />
+        <di:waypoint x="1350" y="475" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_hy" bpmnElement="F_hire_yes">
+        <di:waypoint x="1490" y="487" />
+        <di:waypoint x="1490" y="352" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1440" y="443" width="39" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_hn" bpmnElement="F_hire_no">
+        <di:waypoint x="1490" y="543" />
+        <di:waypoint x="1490" y="696" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1445" y="590" width="30" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1c6kide_di" bpmnElement="Flow_1c6kide">
+        <di:waypoint x="1540" y="316" />
+        <di:waypoint x="1620" y="316" />
+        <di:waypoint x="1620" y="676" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ab76ov_di" bpmnElement="Flow_0ab76ov">
+        <di:waypoint x="1670" y="716" />
+        <di:waypoint x="1740" y="716" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0wpv8ih_di" bpmnElement="Flow_0wpv8ih">
+        <di:waypoint x="1400" y="515" />
+        <di:waypoint x="1462" y="515" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рисунок 11 — AS-IS IT-ландшафт HR-контура</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --card: #ffffff;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 1.25rem;
+      line-height: 1.45;
+    }
+    .figure {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem 1.5rem;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+    .figure-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+    }
+    .figure-caption {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+    .svg-wrap {
+      width: 100%;
+      overflow: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #fafbfc 0%, #f8fafc 100%);
+    }
+    .svg-wrap svg { display: block; width: 100%; height: auto; min-height: 440px; }
+    .note {
+      margin-top: 0.85rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 0.65rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="figure">
+    <p class="figure-title">Рисунок 11</p>
+    <p class="figure-caption">AS-IS IT-ландшафт HR-контура: источники откликов и силосная архитектура рекрутинга и онбординга</p>
+
+    <div class="svg-wrap">
+      <!-- Слой рёбер под блоками; координаты в user space; стрелки до кромок -->
+      <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" aria-label="AS-IS IT-ландшафт HR" font-family="Inter, Segoe UI, system-ui, sans-serif">
+        <defs>
+          <marker id="arr-gray" markerUnits="userSpaceOnUse" markerWidth="5" markerHeight="5" refX="4.2" refY="2.5" orient="auto">
+            <path d="M0,0 L5,2.5 L0,5 Z" fill="#64748b"/>
+          </marker>
+          <marker id="arr-red" markerUnits="userSpaceOnUse" markerWidth="4.5" markerHeight="4.5" refX="3.8" refY="2.25" orient="auto">
+            <path d="M0,0 L4.5,2.25 L0,4.5 Z" fill="#dc2626"/>
+          </marker>
+          <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="112%">
+            <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity="0.07"/>
+          </filter>
+        </defs>
+
+        <!-- Заголовок секции 1 -->
+        <text x="500" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Источники откликов (внешние каналы)</text>
+
+        <!-- Рёбра: канал → рабочее место (ортогонально, вход в верхнюю кромку пула рекрутёра) -->
+        <g fill="none" stroke="#64748b" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="square">
+          <!-- hh 132 → 168 -->
+          <path d="M 132 94 L 132 108 L 168 108 L 168 122" marker-end="url(#arr-gray)"/>
+          <path d="M 272 94 L 272 108 L 264 108 L 264 122" marker-end="url(#arr-gray)"/>
+          <path d="M 412 94 L 412 108 L 400 108 L 400 122" marker-end="url(#arr-gray)"/>
+          <path d="M 552 94 L 552 108 L 536 108 L 536 122" marker-end="url(#arr-gray)"/>
+          <path d="M 692 94 L 692 108 L 672 108 L 672 122" marker-end="url(#arr-gray)"/>
+        </g>
+
+        <!-- Источники: ширина подписи, высота 46, без вылета текста -->
+        <g filter="url(#card-shadow)">
+        <rect x="70" y="48" width="124" height="46" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="132" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">hh.ru</text>
+        <text x="132" y="86" text-anchor="middle" font-size="8" fill="#64748b">отклики</text>
+
+        <rect x="210" y="48" width="124" height="46" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="272" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">SuperJob</text>
+        <text x="272" y="86" text-anchor="middle" font-size="8" fill="#64748b">отклики</text>
+
+        <rect x="350" y="48" width="124" height="46" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="412" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Avito</text>
+        <text x="412" y="86" text-anchor="middle" font-size="8" fill="#64748b">отклики</text>
+
+        <rect x="490" y="48" width="124" height="46" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="552" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Почта</text>
+        <text x="552" y="86" text-anchor="middle" font-size="8" fill="#64748b">резюме / письма</text>
+
+        <rect x="630" y="48" width="124" height="46" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="692" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Telegram</text>
+        <text x="692" y="86" text-anchor="middle" font-size="8" fill="#64748b">чаты / боты</text>
+        </g>
+
+        <!-- Рабочее место рекрутёра -->
+        <rect x="100" y="122" width="800" height="78" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.75"/>
+        <text x="500" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#0c4a6e">Рабочее место рекрутера (фрагментированный контур)</text>
+        <text x="500" y="172" text-anchor="middle" font-size="9.5" fill="#0369a1">ATS (частично) · Excel-трекер · Outlook · мессенджер</text>
+        <text x="500" y="188" text-anchor="middle" font-size="8.5" fill="#075985">сбор откликов из каналов вручную и через разрозненные инструменты</text>
+
+        <!-- Рёбра рекрутер → три носителя данных (к нижней границе блока рекрутёра y=200, затем вниз) -->
+        <g fill="none" stroke="#64748b" stroke-width="1.25" stroke-linejoin="round">
+          <path d="M 232 200 L 232 218 L 200 218 L 200 238" marker-end="url(#arr-gray)"/>
+          <path d="M 500 200 L 500 238" marker-end="url(#arr-gray)"/>
+          <path d="M 768 200 L 768 218 L 800 218 L 800 238" marker-end="url(#arr-gray)"/>
+        </g>
+
+        <!-- Три системы под рекрутёром -->
+        <rect x="120" y="238" width="160" height="70" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+        <text x="200" y="262" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">ATS</text>
+        <text x="200" y="280" text-anchor="middle" font-size="9" fill="#64748b">часть откликов</text>
+        <text x="200" y="296" text-anchor="middle" font-size="8.5" fill="#94a3b8">не единый вход</text>
+
+        <rect x="420" y="238" width="160" height="70" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+        <text x="500" y="262" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Excel</text>
+        <text x="500" y="280" text-anchor="middle" font-size="9" fill="#64748b">основной shortlist</text>
+        <text x="500" y="296" text-anchor="middle" font-size="8.5" fill="#b45309">ручной перенос в онбординг</text>
+
+        <rect x="720" y="238" width="160" height="70" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+        <text x="800" y="262" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Почта / чаты</text>
+        <text x="800" y="280" text-anchor="middle" font-size="9" fill="#64748b">переписка с кандидатом</text>
+        <text x="800" y="296" text-anchor="middle" font-size="8.5" fill="#94a3b8">вне ATS</text>
+
+        <!-- Зона силоса -->
+        <rect x="88" y="332" width="824" height="148" rx="10" fill="none" stroke="#f87171" stroke-width="1.5" stroke-dasharray="7 5"/>
+        <text x="500" y="352" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Силос онбординга / кадрового учёта</text>
+
+        <!-- Пунктир: только от низа Excel, коридор, без прохода через прямоугольник Excel -->
+        <g fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="6 4" stroke-linejoin="round">
+          <path d="M 500 308 L 500 322 L 270 322 L 270 378" marker-end="url(#arr-red)"/>
+          <path d="M 500 308 L 500 378" marker-end="url(#arr-red)"/>
+          <path d="M 500 308 L 500 322 L 730 322 L 730 378" marker-end="url(#arr-red)"/>
+        </g>
+
+        <rect x="200" y="378" width="140" height="84" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+        <text x="270" y="408" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">LMS</text>
+        <text x="270" y="426" text-anchor="middle" font-size="9" fill="#92400e">шаблоны, курсы</text>
+        <text x="270" y="442" text-anchor="middle" font-size="8" fill="#a16207">отдельный контур</text>
+
+        <rect x="430" y="378" width="140" height="84" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+        <text x="500" y="408" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">1С:ЗУП</text>
+        <text x="500" y="426" text-anchor="middle" font-size="9" fill="#92400e">кадровый учёт</text>
+        <text x="500" y="442" text-anchor="middle" font-size="8" fill="#a16207">дублирование атрибутов</text>
+
+        <rect x="660" y="378" width="140" height="84" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+        <text x="730" y="408" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">Word / чек-листы</text>
+        <text x="730" y="426" text-anchor="middle" font-size="9" fill="#92400e">локальные материалы</text>
+        <text x="730" y="442" text-anchor="middle" font-size="8" fill="#a16207">нет связи с ATS</text>
+
+        <!-- Подпись к красным линиям — в коридоре слева от LMS, не на линии -->
+        <rect x="96" y="318" width="168" height="28" rx="4" fill="#ffffff" stroke="#fecaca"/>
+        <text x="180" y="332" text-anchor="middle" font-size="8" font-weight="600" fill="#b91c1c">дублирование без сквозного ID</text>
+        <text x="180" y="342" text-anchor="middle" font-size="8" font-weight="600" fill="#b91c1c">кандидата (AS-IS)</text>
+      </svg>
+    </div>
+
+    <p class="note">Разрыв идентификатора кандидата между рекрутингом и онбордингом блокирует сквозные метрики (Time to hire, completion) без сводной отчётности.</p>
+  </div>
+</body>
+</html>
