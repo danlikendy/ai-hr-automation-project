@@ -21,7 +21,6 @@ SKILL_ALIASES: dict[str, str] = {
     "redis": "Redis",
     "rest": "REST API",
     "rest api": "REST API",
-    "api": "REST API",
     "asyncio": "asyncio",
     "grpc": "gRPC",
     "prometheus": "Prometheus",
@@ -64,7 +63,10 @@ PHONE_RE = re.compile(
     re.UNICODE,
 )
 EXP_YEARS_RE = re.compile(
-    r"(?:(\d+)\+?\s*(?:лет|года?|years?)|опыт\s*(?:работы)?\s*[—\-]?\s*(\d+)\s*(?:лет|года?))",
+    r"(?:\bопыт(?: работы)?|\b(?:work )?experience)\s*[:—-]?\s*"
+    r"(\d{1,2}(?:[.,]\d+)?)\+?\s*(?:лет|года?|years?)\b"
+    r"|(?<![\w.,])(\d{1,2}(?:[.,]\d+)?)\+?\s*(?:лет|года?|years?)\s+"
+    r"(?:опыта|стажа|(?:of )?(?:work )?experience)\b",
     re.IGNORECASE,
 )
 
@@ -78,12 +80,13 @@ def _find_skills(text_norm: str) -> list[SkillHit]:
     seen: set[str] = set()
     # длинные ключи первыми, чтобы «rest api» не съедалось отдельным «api»
     for alias in sorted(SKILL_ALIASES.keys(), key=len, reverse=True):
-        if alias in text_norm:
+        match = re.search(r"(?<!\w)" + re.escape(alias) + r"(?!\w)", text_norm)
+        if match:
             canon = SKILL_ALIASES[alias]
             if canon in seen:
                 continue
             seen.add(canon)
-            idx = text_norm.find(alias)
+            idx = match.start()
             start = max(0, idx - 40)
             end = min(len(text_norm), idx + len(alias) + 40)
             evidence = text_norm[start:end].strip()
@@ -92,14 +95,11 @@ def _find_skills(text_norm: str) -> list[SkillHit]:
 
 
 def _estimate_experience_years(text: str) -> float | None:
-    text_low = text.lower()
-    for m in EXP_YEARS_RE.finditer(text_low):
-        g1, g2 = m.group(1), m.group(2)
-        if g1:
-            return float(min(int(g1), 40))
-        if g2:
-            return float(min(int(g2), 40))
-    return None
+    match = EXP_YEARS_RE.search(_normalize_text(text))
+    if not match:
+        return None
+    value = match.group(1) or match.group(2)
+    return float(value.replace(",", "."))
 
 
 def _summary_bullets(text: str, skills: Iterable[str], max_bullets: int = 5) -> list[str]:
